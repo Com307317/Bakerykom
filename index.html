@@ -4,30 +4,32 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="https://jsdelivr.net">
     <title>TamuraBakery</title>
 </head>
-<header>    
-    <div class="menu1">
-        <a href="index.html">トップページ</a>
-        <a href="todaybread.html">今日のパン</a>
-        <a href="ranking.html">ランキング</a>
-        <a href="history.html">お店の歩み</a>
-        <a href="access.html">アクセス</a>
-    </div>
-</header><body id="Top">
+<body id="Top">
+    <header>    
+        <div class="menu1">
+            <a href="index.html">トップページ</a>
+            <a href="todaybread.html">今日のパン</a>
+            <a href="ranking.html">ランキング</a>
+            <a href="history.html">お店の歩み</a>
+            <a href="access.html">アクセス</a>
+        </div>
+    </header>
+
     <section class="Top">
         <div class="slider">
             <div class="slides">
-            <img src="picture/フランスぱん.jpg" alt="pan1" class="slide active">
-            <img src="picture/カレー.jpg" alt="pan2" class="slide">
-            <img src="picture/わっさん.jpg" alt="pan3" class="slide">
-        </div>
-        <button class="prev" onclick="changeSlide(-1)">&#10094;</button>
-        <button class="next" onclick="changeSlide(1)">&#10095;</button>
+                <img src="picture/フランスぱん.jpg" alt="pan1" class="slide active">
+                <img src="picture/カレー.jpg" alt="pan2" class="slide">
+                <img src="picture/わっさん.jpg" alt="pan3" class="slide">
+            </div>
+            <button class="prev" onclick="changeSlide(-1)">&#10094;</button>
+            <button class="next" onclick="changeSlide(1)">&#10095;</button>
         </div>
     </section>
-        <h1 class="thema">今までにないパンを世界へ</h1>
+
+    <h1 class="thema">今までにないパンを世界へ</h1>
         
     <section class="outline">
         <div class="outline-content">
@@ -78,7 +80,7 @@
             <h2>店舗アクセス</h2>
             <p class="address">
                 〒020-0021<br>
-            岩手県盛岡市中央通3丁目2-17
+                岩手県盛岡市中央通3丁目2-17
             </p>
             <p>営業時間: 9:30 ~ 15:10</p>
             <p>定休日:第１・３水曜日</p>
@@ -87,53 +89,51 @@
         </div>
     </section>
 
+    <!-- スライダーのスクリプト -->
+    <script>
+        let currentIndex = 0;
+        const slides = document.querySelectorAll('.slide');
+        let slideInterval;
 
-<!-- スライダーのスクリプト -->
-<script>
-    let currentIndex = 0;
-    const slides = document.querySelectorAll('.slide');
-    let slideInterval;
+        function showSlide(index) {
+            slides.forEach(slide => slide.classList.remove('active'));
+            
+            if (index >= slides.length) {
+                currentIndex = 0;
+            } else if (index < 0) {
+                currentIndex = slides.length - 1;
+            } else {
+                currentIndex = index;
+            }
+            
+            slides[currentIndex].classList.add('active');
+        }
 
-    function showSlide(index) {
-    slides.forEach(slide => slide.classList.remove('active'));
-    
-    if (index >= slides.length) {
-        currentIndex = 0;
-    } else if (index < 0) {
-        currentIndex = slides.length - 1;
-    } else {
-        currentIndex = index;
-    }
-    
-    slides[currentIndex].classList.add('active');
-    }
+        function changeSlide(step) {
+            showSlide(currentIndex + step);
+            resetTimer();
+        }
 
-    function changeSlide(step) {
-    showSlide(currentIndex + step);
-    resetTimer();
-    }
+        function startTimer() {
+            slideInterval = setInterval(() => {
+                showSlide(currentIndex + 1);
+            }, 4000);
+        }
 
-    function startTimer() {
-    slideInterval = setInterval(() => {
-        showSlide(currentIndex + 1);
-    }, 4000);
-    }
+        function resetTimer() {
+            clearInterval(slideInterval);
+            startTimer();
+        }
 
-    function resetTimer() {
-    clearInterval(slideInterval);
-    startTimer();
-    }
+        startTimer();
+    </script>
 
-    startTimer();
-</script>
-
-    
-</body>
-<footer class="footer">
+    <footer class="footer">
         <p class="midashi-footer">TamuraBakery</p>
         <p>有限会社TamuraBakery <br>
         〒020-0021 岩手県盛岡市中央通３丁目２−１７ <br>
         盛岡工場 事務所 0120-490-114</p>
         &copy;TamuraBakery
     </footer>
+</body>
 </html>
