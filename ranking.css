@@ -1,6 +1,4 @@
-/* ==========================================
-   カラー変数（テーマカラーの設定）
-   ========================================== */
+/* カラー変数（テーマカラーの設定） */
 :root {
     --primary-color: #8b5a2b; /* メインカラー（暖かみのあるブラウン） */
     --bg-color: #fdfbf7;      /* 全体の背景色（やわらかい生成り色） */
@@ -9,9 +7,7 @@
     --accent-color: #d97724;  /* アクセントカラー（オレンジ系） */
 }
 
-/* ==========================================
-   全体・ボディのスタイル
-   ========================================== */
+   /* 全体・ボディのスタイル */
 body {
     font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
     background-color: var(--bg-color);
@@ -22,54 +18,7 @@ body {
 }
 
 /* ヘッダー（ページ上部） */
-/* header {
-    position: sticky;
-    top: 0;
-    z-index: 100;                      /* スクロール時も他の要素より前面に表示 */
-    /* min-height: 160px; */
-    /* padding: 1rem 40px; */
-    /* display: flex; */
-    /* flex-direction: column;            タイトルとナビを縦に並べる */
-    /* justify-content: center; */ 
-    /* align-items: flex-start;           文字は左側に寄せる（右側はパンの画像） */
-    /* gap: 0.5rem; */
 
-    /* 背景画像の設定 */
-    /* background-color: #fca5a5;         画像が読み込めない時の予備色 */
-    /* background-image: url("images/header.jpg"); */
-    /* background-size: cover;            ヘッダー全体を画像で埋める */
-    /* background-position: right center; パンが見えるよう右側を基準にする */
-    /* background-repeat: no-repeat;
-
-    color: var(--text-color);
-    border-bottom: 3px solid #6b6b69;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-}
-
-header h1 {
-    margin: 0;
-    font-size: 1.8rem;
-    letter-spacing: 0.1em;
-} */
-
-/* ヘッダー内のナビゲーション */
-/* header nav ul {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: flex;
-    gap: 1.5rem;
-}
-
-header nav a {
-    color: var(--text-color);
-    text-decoration: none;
-    font-weight: bold;
-}
-
-header nav a:hover {
-    color: var(--accent-color);
-} */
 
 header {
     padding: 20px 40px;
@@ -148,6 +97,14 @@ section {
     flex-shrink: 0;
 }
 
+/* 1位・2位・3位の画像だけ大きく表示する */
+section:nth-child(1) .item-image,
+section:nth-child(2) .item-image,
+section:nth-child(3) .item-image {
+    max-width: 100%;   /* カードの横幅いっぱい（約736px）まで広げる */
+    height: 480px;     /* 高さを360pxから480pxに拡大（お好みで調整） */
+}
+
 /* --- 上位3位のバッジ色個別調整 --- */
 section:nth-child(1) .rank-badge {
     background-color: #e6b422; /* 1位：ゴールド */
@@ -190,13 +147,7 @@ section:nth-child(3) .rank-badge {
 }
 
    /* フッター（ページ最下部） */
-/* footer {
-    text-align: center;
-    padding: 2rem 1rem;
-    color: #888;
-    font-size: 0.85rem;
-    border-top: 1px solid #eee;
-} */
+
 footer {
     text-align: center;
     background-color: #f2f2f2;
