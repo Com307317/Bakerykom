@@ -25,13 +25,25 @@ body {
    ヘッダー（ページ上部）
    ========================================== */
 header {
-    background-color: var(--primary-color);
-    color: #fff;
-    text-align: center;
-    padding: 2rem 1rem;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); /* 下部にうっすら影を付ける */
+    padding: 20px 40px;
 }
 
+.menu1 {
+    display: flex;
+    justify-content: space-between; 
+    gap: 20px;                      
+    max-width: 1000px;             
+    margin: 0 auto;                 
+}
+
+.menu1 a {
+    flex: 1;                        
+    text-align: center;             
+    text-decoration: none;          
+    color: #8b4513;                 
+    font-weight: bold;              
+    font-size: 16px;           
+}
 header h1 {
     margin: 0;
     font-size: 1.8rem;
