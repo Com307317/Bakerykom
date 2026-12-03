@@ -11,6 +11,60 @@ body {
     padding: 0;
     font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
 }
+.thema {
+    text-align: center;
+    margin: 80px auto;
+    padding: 30px 20px;
+    background-color: transparent;
+    color: #8b4513;
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    border-top: 2px dashed #D2B48C;    
+    border-bottom: 2px dashed #D2B48C;
+    max-width: 800px;
+}
+
+#Top .outline-text h2,
+#Top .ranking-text h2,
+#Top .todaysbread-text h2 {
+    margin-top: 0;
+    margin-bottom: 24px;
+    color: #8b4513;
+    border-bottom: 3px dotted #D2B48C;
+    padding-bottom: 8px;
+    display: inline-block;
+}
+
+#Top .outline-content img,
+#Top .ranking-content img,
+#Top .todaysbread-content img {
+    width: 45%;
+    height: auto;
+    border-radius: 12px;
+    object-fit: cover;
+    border: 6px solid #FFFFFF;
+    box-shadow: 0 6px 16px rgba(139, 69, 19, 0.12);
+}
+
+#Top .access .info {
+    flex: 1;
+    background-color: #F2E8D5;
+    border: 2px dashed #8b4513; 
+    padding: 30px;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+footer {
+    text-align: center;
+    background-color: #EFE5D1;
+    color: #8b4513;
+    border-top: 2px solid #D2B48C;
+}
+
 img {
     width: 100%;
     height: auto;

@@ -1,6 +1,4 @@
-/* ==========================================
-   カラー変数（テーマカラーの設定）
-   ========================================== */
+/* カラー変数（テーマカラーの設定） */
 :root {
     --primary-color: #8b5a2b; /* メインカラー（暖かみのあるブラウン） */
     --bg-color: #fdfbf7;      /* 全体の背景色（やわらかい生成り色） */
@@ -9,9 +7,7 @@
     --accent-color: #d97724;  /* アクセントカラー（オレンジ系） */
 }
 
-/* ==========================================
-   全体・ボディのスタイル
-   ========================================== */
+   /* 全体・ボディのスタイル */
 body {
     font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
     background-color: var(--bg-color);
@@ -21,22 +17,30 @@ body {
     line-height: 1.6;
 }
 
-/* ==========================================
-   ヘッダー（ページ上部）
-   ========================================== */
+/* ヘッダー（ページ上部） */
+
+
 header {
-    background-color: var(--primary-color);
-    color: #fff;
-    text-align: center;
-    padding: 2rem 1rem;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); /* 下部にうっすら影を付ける */
+    padding: 20px 40px;
 }
 
-header h1 {
-    margin: 0;
-    font-size: 1.8rem;
-    letter-spacing: 0.1em; /* 文字間隔を広げておしゃれに */
+.menu1 {
+    display: flex;
+    justify-content: space-between; 
+    gap: 20px;                      
+    max-width: 1000px;             
+    margin: 0 auto;                 
 }
+
+.menu1 a {
+    flex: 1;                        
+    text-align: center;             
+    text-decoration: none;          
+    color: #8b4513;                 
+    font-weight: bold;              
+    font-size: 16px;           
+}
+
 
 /* ==========================================
    メインエリア・レイアウト
@@ -54,22 +58,21 @@ main {
     gap: 1.5rem; /* カード同士の間隔 */
 }
 
-/* ==========================================
-   ランキングカード（各商品枠）
-   ========================================== */
+/* ランキングカード（各商品枠）：縦に並べる */
 section {
     background-color: var(--card-bg);
     border-radius: 12px;
     overflow: hidden;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05); /* カード立体感用の影 */
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
     display: flex;
-    align-items: center; /* 要素を上下中央揃え */
+    flex-direction: column;   /* 中の要素を上から下へ縦に並べる */
+    align-items: flex-start;  /* 左寄せ */
     padding: 1rem;
-    gap: 1.5rem; /* バッジ・画像・テキスト間の余白 */
+    gap: 1rem;                /* 順位・画像・説明の間の余白 */
     position: relative;
 }
 
-/* 順位バッジの基本スタイル */
+/* 順位バッジのスタイル */
 .rank-badge {
     background-color: var(--primary-color);
     color: #fff;
@@ -77,9 +80,19 @@ section {
     font-size: 1.2rem;
     padding: 0.5rem 1rem;
     border-radius: 8px;
-    min-width: 50px;
-    text-align: center;
-    flex-shrink: 0; /* 幅が縮まないように固定 */
+    align-self: stretch;      /* 親（section）の幅いっぱいに広げる */
+    width: 100%;
+    box-sizing: border-box;   /* 余白を含めて幅を100%に収める */
+    text-align: left;         /* 文字は左揃え */
+    flex-shrink: 0;
+}
+
+/* 1位・2位・3位の画像だけ大きく表示する */
+section:nth-child(1) .item-image,
+section:nth-child(2) .item-image,
+section:nth-child(3) .item-image {
+    max-width: 100%;   /* カードの横幅いっぱい（約736px）まで広げる */
+    height: 480px;     /* 高さを360pxから480pxに拡大（お好みで調整） */
 }
 
 /* --- 上位3位のバッジ色個別調整 --- */
@@ -97,11 +110,13 @@ section:nth-child(3) .rank-badge {
 
 /* 商品画像 */
 .item-image {
-    width: 140px;
-    height: 140px;
-    object-fit: cover; /* 画像の縦横比を崩さず枠内に収める */
+    display: block;           /* 画像を1つのブロックとして扱い、左右の余白で中央寄せできるようにする */
+    width: 100%;              /* 枠の幅いっぱいに広げる */
+    max-width: 600px;         /* 大きくしすぎないよう上限を付ける（数字は好みで変更可） */
+    height: 360px;            /* 高さを大きくして目立たせる */
+    margin: 0 auto;           /* 左右の余白を自動にして、中央に寄せる */
+    object-fit: contain;      /* 画像全体が見えるように収める（切れない） */
     border-radius: 8px;
-    flex-shrink: 0;
 }
 
 /* 商品テキストエリア（タイトル＋説明） */
@@ -122,10 +137,15 @@ section:nth-child(3) .rank-badge {
 }
 
    /* フッター（ページ最下部） */
+
 footer {
     text-align: center;
-    padding: 2rem 1rem;
-    color: #888;
-    font-size: 0.85rem;
-    border-top: 1px solid #eee;
+    background-color: #f2f2f2;
+    color: #8b4513;
+}
+
+.midashi-footer{
+    padding: 20px 40px;
+    font-size: 40px;
+    font-weight: bold;
 }
