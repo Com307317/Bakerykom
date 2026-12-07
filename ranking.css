@@ -58,41 +58,32 @@ main {
     gap: 1.5rem; /* カード同士の間隔 */
 }
 
-/* ランキングカード（各商品枠）：縦に並べる */
+/* ランキングカード（各商品枠）：上に順位バー、下に「画像（左）｜説明（右）」 */
 section {
     background-color: var(--card-bg);
     border-radius: 12px;
     overflow: hidden;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-    display: flex;
-    flex-direction: column;   /* 中の要素を上から下へ縦に並べる */
-    align-items: flex-start;  /* 左寄せ */
-    padding: 1rem;
-    gap: 1rem;                /* 順位・画像・説明の間の余白 */
+    display: grid;
+    grid-template-columns: 1fr 1fr;  /* 左：画像 / 右：説明 */
+    align-items: center;
+    gap: 1rem;
+    padding: 0 1rem 1rem;
     position: relative;
 }
 
-/* 順位バッジのスタイル */
+/* 順位バッジ（カード上部の帯：順位＋商品名） */
 .rank-badge {
+    grid-column: 1 / -1;      /* 2カラムをまたいで帯状に表示 */
+    margin: 0 -1rem;          /* カードの左右余白を打ち消して端まで広げる */
     background-color: var(--primary-color);
     color: #fff;
     font-weight: bold;
     font-size: 1.2rem;
-    padding: 0.5rem 1rem;
-    border-radius: 8px;
-    align-self: stretch;      /* 親（section）の幅いっぱいに広げる */
-    width: 100%;
-    box-sizing: border-box;   /* 余白を含めて幅を100%に収める */
+    padding: 0.5rem 1.5rem;
+    border-radius: 0;
     text-align: left;         /* 文字は左揃え */
-    flex-shrink: 0;
-}
-
-/* 1位・2位・3位の画像だけ大きく表示する */
-section:nth-child(1) .item-image,
-section:nth-child(2) .item-image,
-section:nth-child(3) .item-image {
-    max-width: 100%;   /* カードの横幅いっぱい（約736px）まで広げる */
-    height: 480px;     /* 高さを360pxから480pxに拡大（お好みで調整） */
+    box-sizing: border-box;
 }
 
 /* --- 上位3位のバッジ色個別調整 --- */
@@ -108,20 +99,20 @@ section:nth-child(3) .rank-badge {
     background-color: #c47037; /* 3位：ブロンズ */
 }
 
-/* 商品画像 */
+/* 商品画像（左側・正方形） */
 .item-image {
-    display: block;           /* 画像を1つのブロックとして扱い、左右の余白で中央寄せできるようにする */
-    width: 100%;              /* 枠の幅いっぱいに広げる */
-    max-width: 600px;         /* 大きくしすぎないよう上限を付ける（数字は好みで変更可） */
-    height: 360px;            /* 高さを大きくして目立たせる */
-    margin: 0 auto;           /* 左右の余白を自動にして、中央に寄せる */
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;      /* 正方形で表示 */
     object-fit: contain;      /* 画像全体が見えるように収める（切れない） */
     border-radius: 8px;
+    margin: 0;
 }
 
-/* 商品テキストエリア（タイトル＋説明） */
+/* 商品テキストエリア（タイトル＋説明・右側） */
 .item-info {
-    flex-grow: 1; /* 余ったスペースを自動で埋める */
+    align-self: center;
 }
 
 .item-info h2 {
@@ -148,4 +139,11 @@ footer {
     padding: 20px 40px;
     font-size: 40px;
     font-weight: bold;
+}
+
+/* スマホ幅では画像と説明を縦に並べる */
+@media (max-width: 700px) {
+    section {
+        grid-template-columns: 1fr;
+    }
 }
